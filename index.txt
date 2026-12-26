@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Job Description & Approval SDM</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .fade-in { animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Animated Colorful Gradient Background (Login) */
+    .bg-animated-login {
+      background: linear-gradient(-45deg, #0077b6, #00b4d8, #0f4c81, #4f46e5, #06b6d4);
+      background-size: 400% 400%;
+      animation: gradientShift 14s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Blobs Animation */
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatBlob 12s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: #38bdf8; top: -60px; left: -60px; }
+    .blob-2 { width: 360px; height: 360px; background: #a855f7; bottom: -80px; right: -60px; animation-delay: -4s; }
+    .blob-3 { width: 260px; height: 260px; background: #2dd4bf; top: 45%; left: 55%; animation-delay: -7s; }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 20px) scale(0.95); }
+    }
+
+    /* Subtle Animated App Canvas Background */
+    .bg-animated-app {
+      background: linear-gradient(120deg, #f0f9ff 0%, #f5f3ff 40%, #ecfeff 75%, #f8fafc 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 22s ease infinite;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nf-logo-glow {
+      box-shadow: 0 8px 25px rgba(0, 150, 199, 0.35);
+    }
+
+    /* Centered Alert Modal Animation */
+    .alert-pop {
+      animation: alertPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes alertPopIn {
+      from { opacity: 0; transform: scale(0.88) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .alert-progress {
+      animation: shrinkBar 3.2s linear forwards;
+    }
+    @keyframes shrinkBar {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen overflow-x-hidden">
+
+  <!-- CENTERED POP-UP MESSAGE ALERT -->
+  <div id="centerAlertOverlay" class="hidden fixed inset-0 z-[120] bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="closeCenterAlert()">
+    <div id="centerAlertCard" class="relative w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden alert-pop text-center p-6" onclick="event.stopPropagation()">
+      <div id="centerAlertIconWrap" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 shadow-sm">
+        <svg id="centerAlertIcon" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"></svg>
+      </div>
+      <h4 id="centerAlertTitle" class="text-base font-bold text-slate-900">Berhasil</h4>
+      <p id="centerAlertMsg" class="text-sm text-slate-600 mt-1.5 leading-relaxed">-</p>
+      <button type="button" onclick="closeCenterAlert()" id="centerAlertBtn" class="mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white transition active:scale-[0.98]">
+        OK, Mengerti
+      </button>
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-100">
+        <div id="centerAlertBar" class="h-full alert-progress bg-emerald-500"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="relative min-h-screen flex items-center justify-center p-4 bg-animated-login overflow-hidden">
+    <!-- Floating animated orbs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="relative z-10 glass-card border border-white/50 w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-8 fade-in">
+      <div class="text-center mb-6">
+        <!-- Logo NF Konsisten -->
+        <div class="w-20 h-20 mx-auto mb-3 rounded-full nf-logo-glow ring-4 ring-white/80 overflow-hidden bg-white flex items-center justify-center">
+          <img src="https://i.ibb.co.com/v0vVGFB/logo-nf-bulet.png" alt="Logo NF" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/120x120/0284c7/ffffff?text=NF';">
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#0f4c81] via-[#0284c7] to-[#4f46e5] bg-clip-text text-transparent">Archive Job Description</h1>
+        <p class="text-sm text-slate-600 mt-1">Portal Review Atasan & Approval Divisi SDM</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">NOPEG</label>
+          <input type="text" id="loginNopeg" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 text-sm transition" placeholder="Masukkan NOPEG" required>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
+          <input type="password" id="loginPassword" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 text-sm transition" placeholder="Masukkan Password" required>
+        </div>
+        <button type="submit" id="btnLoginSubmit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0f4c81] via-[#0284c7] to-[#2563eb] hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-sky-600/30 transition active:scale-[0.99]">
+          Masuk ke Aplikasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION VIEW -->
+  <div id="appView" class="hidden min-h-screen flex flex-col bg-animated-app relative overflow-x-hidden">
+    <!-- Decorative subtle blobs behind dashboard -->
+    <div class="fixed -top-24 -left-24 w-80 h-80 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-0 right-0 w-96 h-96 rounded-full bg-indigo-300/20 blur-3xl pointer-events-none"></div>
+
+    <!-- Top Navbar -->
+    <header class="bg-gradient-to-r from-[#0f4c81] via-[#0284c7] to-[#4f46e5] text-white shadow-lg sticky top-0 z-30">
+      <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Brand Logo NF Konsisten -->
+          <div class="w-10 h-10 rounded-full ring-2 ring-white/70 shadow-md overflow-hidden shrink-0 bg-white flex items-center justify-center">
+            <img src="https://i.ibb.co.com/v0vVGFB/logo-nf-bulet.png" alt="Logo NF" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0284c7/ffffff?text=NF';">
+          </div>
+          <div class="truncate">
+            <div class="font-bold text-sm sm:text-base leading-tight truncate">Arsip Job Description</div>
+            <div class="text-[11px] text-cyan-100 truncate">Portal Review & Approval Divisi SDM</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right hidden sm:block">
+            <div id="userNameLabel" class="text-sm font-semibold leading-tight">-</div>
+            <div id="userRoleLabel" class="text-[11px] text-cyan-100">-</div>
+          </div>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-5 flex-1">
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <nav class="flex flex-wrap gap-1.5 glass-card p-1.5 rounded-2xl shadow-sm border border-white/70" id="mainTabs">
+          <button data-tab="tabDashboard" onclick="switchTab('tabDashboard', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#0f4c81] to-[#0284c7] text-white shadow-sm transition">Dashboard</button>
+          <button data-tab="tabPegawai" onclick="switchTab('tabPegawai', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0f4c81] transition">Review Pegawai</button>
+          <button data-tab="tabJobdesk" onclick="switchTab('tabJobdesk', this)" class="tab-btn sdm-only px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0f4c81] transition">Master Jobdesk</button>
+          <button data-tab="tabUsers" onclick="switchTab('tabUsers', this)" class="tab-btn sdm-only px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0f4c81] transition">Kelola User</button>
+          <button data-tab="tabLogs" onclick="switchTab('tabLogs', this)" class="tab-btn sdm-only px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0f4c81] transition">Log Aktivitas</button>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openSpreadsheetModal()" class="sdm-only hidden text-xs font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Buka Spreadsheet (Edit)
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tabDashboard" class="tab-pane fade-in space-y-5">
+        <!-- Welcome & Overall Progress Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0f4c81] via-[#0284c7] to-[#4f46e5] text-white p-5 sm:p-6 shadow-xl shadow-sky-900/10">
+          <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 border border-white/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                Ringkasan Real-Time
+              </span>
+              <h2 class="text-lg sm:text-2xl font-bold tracking-tight" id="dashWelcomeTitle">Selamat datang di Dashboard Review Jobdesk</h2>
+              <p class="text-xs sm:text-sm text-cyan-100 max-w-2xl" id="dashWelcomeSubtitle">Pantau progres verifikasi uraian jabatan, antrean approval Divisi SDM, dan temuan catatan di seluruh wilayah kerja.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button onclick="openPendingShortcut()" class="px-4 py-2.5 rounded-xl bg-white text-[#0f4c81] hover:bg-sky-50 text-xs sm:text-sm font-bold shadow-md transition active:scale-[0.98]">
+                Lihat Antrean Review
+              </button>
+              <button onclick="exportCsv()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition">
+                Unduh Laporan CSV
+              </button>
+            </div>
+          </div>
+          <!-- Overall Completion Bar -->
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/15">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-cyan-100 font-medium">Tingkat Penyelesaian (Disetujui SDM)</span>
+              <span class="font-bold text-white" id="overallProgressText">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+              <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-200 rounded-full transition-all duration-700" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Filter Bar -->
+        <div class="glass-card rounded-2xl p-4 shadow-sm border border-white/80">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Filter Wilayah / Dept</label>
+              <select id="dashFilterWilayah" onchange="onDashFilterChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/30"></select>
+            </div>
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Filter Jabatan</label>
+              <select id="dashFilterJabatan" onchange="onDashFilterChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/30"></select>
+            </div>
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Filter Status Review</label>
+              <select id="dashFilterStatus" onchange="onDashFilterChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/30">
+                <option value="">Semua Status</option>
+                <option value="Belum Direview">Belum Direview</option>
+                <option value="Menunggu Approval SDM">Menunggu Approval SDM</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Perlu Revisi">Perlu Revisi</option>
+              </select>
+            </div>
+            <div class="lg:col-span-3 flex gap-2 lg:justify-end">
+              <button onclick="resetDashFilter()" class="w-full lg:w-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Reset Filter Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/20 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-medium text-sky-100">Total Pegawai</p>
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <p id="kpiTotal" class="text-3xl font-bold">0</p>
+              <span id="kpiWilayahCount" class="text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">0 wilayah</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/20 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-medium text-amber-50">Menunggu Approval</p>
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <p id="kpiPending" class="text-3xl font-bold">0</p>
+              <span id="kpiPendingPct" class="text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">0%</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/20 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-medium text-emerald-50">Disetujui SDM</p>
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <p id="kpiApproved" class="text-3xl font-bold">0</p>
+              <span id="kpiApprovedPct" class="text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">0%</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/20 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-medium text-rose-50">Belum / Perlu Revisi</p>
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between">
+              <p id="kpiOther" class="text-3xl font-bold">0</p>
+              <span id="kpiOtherPct" class="text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-7 glass-card rounded-2xl p-5 shadow-sm border border-white/80">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-slate-800">Progress Review per Wilayah / Departemen</h2>
+                <p class="text-[11px] text-slate-500">Perbandingan status persetujuan pada tiap unit kerja</p>
+              </div>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="chartWilayah"></canvas>
+            </div>
+          </div>
+          <div class="xl:col-span-5 glass-card rounded-2xl p-5 shadow-sm border border-white/80">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-slate-800">Proporsi Kategori Catatan</h2>
+                <p class="text-[11px] text-slate-500">Distribusi temuan hasil review atasan</p>
+              </div>
+            </div>
+            <div class="relative h-64 w-full flex items-center justify-center">
+              <canvas id="chartKategori"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informative Widgets Row -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <!-- Progress Bars per Wilayah -->
+          <div class="xl:col-span-4 glass-card rounded-2xl p-5 shadow-sm border border-white/80 flex flex-col">
+            <h3 class="text-sm font-bold text-slate-800 mb-1">Kepatuhan per Wilayah</h3>
+            <p class="text-[11px] text-slate-500 mb-4">Persentase pegawai berstatus Disetujui SDM</p>
+            <div id="dashWilayahBars" class="space-y-3.5 flex-1"></div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span id="dashWilInfo">0 wilayah</span>
+              <div id="dashWilPagination" class="flex items-center gap-1"></div>
+            </div>
+          </div>
+
+          <!-- Action Queue -->
+          <div class="xl:col-span-4 glass-card rounded-2xl p-5 shadow-sm border border-white/80 flex flex-col">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold text-slate-800">Perlu Tindak Lanjut</h3>
+              <button onclick="openPendingShortcut()" class="text-[11px] font-semibold text-[#0284c7] hover:underline">Lihat semua</button>
+            </div>
+            <p class="text-[11px] text-slate-500 mb-3">Daftar cepat menunggu approval / revisi</p>
+            <div id="dashActionQueue" class="space-y-2.5 flex-1"></div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span id="dashQueueInfo">0 antrean</span>
+              <div id="dashQueuePagination" class="flex items-center gap-1"></div>
+            </div>
+          </div>
+
+          <!-- Recent Activity Feed -->
+          <div class="xl:col-span-4 glass-card rounded-2xl p-5 shadow-sm border border-white/80 flex flex-col">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold text-slate-800">Aktivitas Terbaru</h3>
+              <span class="text-[11px] text-slate-400">Live log</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mb-3">Riwayat review & keputusan terbaru</p>
+            <div id="dashRecentLogs" class="space-y-2.5 flex-1"></div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span id="dashLogInfo">0 aktivitas</span>
+              <div id="dashLogPagination" class="flex items-center gap-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REVIEW PEGAWAI -->
+      <section id="tabPegawai" class="tab-pane hidden fade-in space-y-4">
+        <div class="glass-card rounded-2xl p-4 shadow-sm border border-white/80">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cari Pegawai</label>
+              <input type="text" id="filterSearch" oninput="pegPage=1;renderTable()" placeholder="NOPEG, nama..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30">
+            </div>
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Wilayah / Dept</label>
+              <select id="filterWilayah" onchange="pegPage=1;renderTable()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none"></select>
+            </div>
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Jabatan</label>
+              <select id="filterJabatan" onchange="pegPage=1;renderTable()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none"></select>
+            </div>
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Status</label>
+              <select id="filterStatus" onchange="pegPage=1;renderTable()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none">
+                <option value="">Semua Status</option>
+                <option value="Belum Direview">Belum Direview</option>
+                <option value="Menunggu Approval SDM">Menunggu Approval SDM</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Perlu Revisi">Perlu Revisi</option>
+              </select>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap gap-2 lg:justify-end">
+              <button onclick="resetPegawaiFilter()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Reset Filter</button>
+              <button onclick="exportCsv()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-105 text-white text-xs font-semibold shadow-sm transition">Export CSV</button>
+              <button onclick="openBulkModal('REVIEW')" class="mgr-or-sdm px-3 py-2 rounded-xl bg-gradient-to-r from-[#0f4c81] to-[#0284c7] hover:brightness-105 text-white text-xs font-semibold shadow-sm transition">Bulk Review</button>
+              <button onclick="openBulkModal('APPROVE')" class="sdm-only px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-105 text-white text-xs font-semibold shadow-sm transition">Bulk Approve</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl shadow-sm border border-white/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-gradient-to-r from-slate-50 to-sky-50/60 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
+                <tr>
+                  <th class="p-3 w-10"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)" class="rounded border-slate-300"></th>
+                  <th class="p-3">NOPEG</th>
+                  <th class="p-3">Nama Pegawai</th>
+                  <th class="p-3">Jabatan</th>
+                  <th class="p-3">Wilayah / Lokasi</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Kategori</th>
+                  <th class="p-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pegawaiTbody" class="divide-y divide-slate-100 bg-white/70"></tbody>
+            </table>
+          </div>
+          <!-- Pagination Footer Pegawai -->
+          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <span id="tableInfo">Menampilkan 0 data</span>
+              <span class="text-slate-300">|</span>
+              <label class="inline-flex items-center gap-1.5">
+                Per halaman:
+                <select id="pegPageSize" onchange="pegPage=1;renderTable()" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold">
+                  <option value="5" selected>5</option>
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                </select>
+              </label>
+            </div>
+            <div id="pegPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MASTER JOBDESK -->
+      <section id="tabJobdesk" class="tab-pane hidden fade-in space-y-4">
+        <div class="glass-card rounded-2xl p-4 shadow-sm border border-white/80 flex flex-wrap gap-3 items-end justify-between">
+          <div class="flex flex-wrap gap-3 items-end flex-1">
+            <div class="w-full sm:w-64">
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cari Jabatan</label>
+              <input type="text" id="jdFilterSearch" oninput="jdPage=1;renderJobdesk()" placeholder="Nama jabatan / catatan..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none">
+            </div>
+            <button onclick="resetJobdeskFilter()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Reset Filter</button>
+          </div>
+          <span class="text-xs text-slate-500">Terhubung otomatis ke preview dokumen</span>
+        </div>
+
+        <div class="glass-card rounded-2xl shadow-sm border border-white/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-gradient-to-r from-slate-50 to-sky-50/60 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <tr>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Jabatan</th>
+                  <th class="p-3">Versi</th>
+                  <th class="p-3">Catatan</th>
+                  <th class="p-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="jobdeskTbody" class="divide-y divide-slate-100 bg-white/70"></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span id="jdInfo">Menampilkan 0 data</span>
+            <div id="jdPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KELOLA USER -->
+      <section id="tabUsers" class="tab-pane hidden fade-in space-y-4">
+        <div class="glass-card rounded-2xl p-4 shadow-sm border border-white/80 flex flex-wrap gap-3 items-end">
+          <div class="w-full sm:w-56">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cari User</label>
+            <input type="text" id="usrFilterSearch" oninput="usrPage=1;renderUsers()" placeholder="NOPEG / nama..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none">
+          </div>
+          <div class="w-full sm:w-44">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Filter Role</label>
+            <select id="usrFilterRole" onchange="usrPage=1;renderUsers()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none">
+              <option value="">Semua Role</option>
+              <option value="SDM">SDM</option>
+              <option value="MANAJER_WILAYAH">MANAJER_WILAYAH</option>
+              <option value="PEGAWAI">PEGAWAI</option>
+            </select>
+          </div>
+          <button onclick="resetUserFilter()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Reset Filter</button>
+        </div>
+
+        <div class="glass-card rounded-2xl shadow-sm border border-white/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-gradient-to-r from-slate-50 to-sky-50/60 border-b border-slate-200 text-[11px] uppercase text-slate-600">
+                <tr>
+                  <th class="p-3">NOPEG</th>
+                  <th class="p-3">Nama Pegawai</th>
+                  <th class="p-3">Role</th>
+                  <th class="p-3">Scope Wilayah</th>
+                  <th class="p-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody" class="divide-y divide-slate-100 bg-white/70"></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span id="usrInfo">Menampilkan 0 data</span>
+            <div id="usrPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LOG AKTIVITAS -->
+      <section id="tabLogs" class="tab-pane hidden fade-in space-y-4">
+        <div class="glass-card rounded-2xl p-4 shadow-sm border border-white/80 flex flex-wrap gap-3 items-end">
+          <div class="w-full sm:w-64">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cari Log</label>
+            <input type="text" id="logFilterSearch" oninput="logPage=1;renderLogs()" placeholder="User, target, detail..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none">
+          </div>
+          <div class="w-full sm:w-44">
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Aksi</label>
+            <select id="logFilterAksi" onchange="logPage=1;renderLogs()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none">
+              <option value="">Semua Aksi</option>
+              <option value="REVIEW">REVIEW</option>
+              <option value="BULK_REVIEW">BULK_REVIEW</option>
+              <option value="SDM_APPROVE">SDM_APPROVE</option>
+              <option value="BULK_APPROVE">BULK_APPROVE</option>
+              <option value="SDM_REVISI">SDM_REVISI</option>
+            </select>
+          </div>
+          <button onclick="resetLogFilter()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Reset Filter</button>
+        </div>
+
+        <div class="glass-card rounded-2xl shadow-sm border border-white/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gradient-to-r from-slate-50 to-sky-50/60 border-b border-slate-200 uppercase text-slate-600">
+                <tr>
+                  <th class="p-3">Waktu</th>
+                  <th class="p-3">User</th>
+                  <th class="p-3">Role</th>
+                  <th class="p-3">Aksi</th>
+                  <th class="p-3">Target</th>
+                  <th class="p-3">Detail Perubahan</th>
+                </tr>
+              </thead>
+              <tbody id="logsTbody" class="divide-y divide-slate-100 bg-white/70"></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span id="logInfo">Menampilkan 0 data</span>
+            <div id="logPagination" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SPLIT-SCREEN PREVIEW & ACTION MODAL -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-[96vw] h-[94vh] flex flex-col overflow-hidden fade-in">
+      <!-- Modal Header -->
+      <div class="bg-[#0f4c81] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+          <h3 id="pmTitle" class="font-bold text-sm sm:text-base">Preview Job Description</h3>
+          <p class="text-[11px] text-sky-200">Tinjau kesesuaian uraian jabatan secara utuh dan berikan catatan</p>
+        </div>
+        <button onclick="closePreview()" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="pmGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
+        <!-- Left Panel: Info & Form -->
+        <div id="pmLeftPanel" class="lg:col-span-4 space-y-4 overflow-y-auto pr-1">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 text-xs space-y-1.5">
+            <div class="flex justify-between gap-2"><span class="text-slate-500">NOPEG</span><strong id="pmNopeg">-</strong></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Nama Pegawai</span><strong id="pmNama" class="text-right">-</strong></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Jabatan</span><strong id="pmJabatan" class="text-right">-</strong></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Tingkat / Divisi</span><span id="pmDivisi" class="text-right font-medium">-</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Wilayah / Lokasi</span><span id="pmWilayah" class="text-right font-medium">-</span></div>
+            <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-slate-500">Status Review</span>
+              <span id="pmStatusBadge"></span>
+            </div>
+          </div>
+
+          <!-- Form Atasan -->
+          <div id="formReviewBox" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Catatan</label>
+              <select id="pmKategori" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
+                <option value="Sesuai">Sesuai</option>
+                <option value="Ada Tambahan Tugas">Ada Tambahan Tugas</option>
+                <option value="Tidak Sesuai Jabatan">Tidak Sesuai Jabatan</option>
+                <option value="Perlu Evaluasi Ulang">Perlu Evaluasi Ulang</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan dari Atasan</label>
+              <textarea id="pmCatatanAtasan" rows="3" placeholder="Tuliskan catatan review untuk pegawai ini..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]/20"></textarea>
+            </div>
+            <button onclick="submitSingleReview()" class="w-full py-2.5 rounded-xl bg-[#0f4c81] hover:bg-[#0c3d68] text-white text-sm font-semibold transition">
+              Simpan & Ajukan ke Divisi SDM
+            </button>
+          </div>
+
+          <!-- Form Approval SDM -->
+          <div id="formSdmBox" class="pt-4 border-t border-slate-200 space-y-3">
+            <label class="block text-xs font-semibold text-slate-700">Keputusan Divisi SDM (Super Admin)</label>
+            <textarea id="pmCatatanSdm" rows="2" placeholder="Catatan SDM (wajib diisi jika meminta revisi)..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="submitSdmDecision('APPROVE')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+                Approve
+              </button>
+              <button onclick="submitSdmDecision('REVISI')" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+                Minta Revisi
+              </button>
+            </div>
+          </div>
+
+          <div id="pmAuditInfo" class="text-[11px] text-slate-500 space-y-0.5"></div>
+        </div>
+
+        <!-- Right Panel: Full Google Drive Document Preview -->
+        <div id="pmRightPanel" class="lg:col-span-8 flex flex-col min-h-[65vh] lg:min-h-0 h-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Preview Dokumen Utuh</span>
+              <span id="pmVersiBadge" class="px-2 py-0.5 rounded-md bg-sky-50 text-[#0f4c81] text-[11px] font-semibold border border-sky-100">Versi 1</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnTogglePreviewMode" onclick="togglePreviewMode()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition">
+                Lihat Ringkasan
+              </button>
+              <button type="button" id="btnToggleFullscreenDoc" onclick="toggleFullscreenDoc()" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0f4c81] border border-sky-200 text-[11px] font-semibold transition">
+                Perbesar Dokumen
+              </button>
+              <a id="pmOpenDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#0f4c81] hover:bg-[#0c3d68] text-white text-[11px] font-semibold transition inline-flex items-center gap-1">
+                Buka Tab Baru
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Full Drive PDF Iframe -->
+          <div id="pmIframeWrap" class="flex-1 bg-slate-100 rounded-xl border border-slate-200 overflow-hidden flex flex-col min-h-[58vh]">
+            <iframe id="pmIframe" class="w-full h-full flex-1 border-0 bg-white min-h-[58vh]" src="" allow="autoplay" title="Preview Dokumen Job Description"></iframe>
+          </div>
+
+          <!-- Optional Fallback Summary View -->
+          <div id="pmSummaryWrap" class="hidden flex-1 bg-slate-100 rounded-xl p-4 sm:p-6 border border-slate-200 overflow-y-auto">
+            <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5 sm:p-7 space-y-4 text-xs sm:text-sm text-slate-700">
+              <div class="border-b-2 border-[#0f4c81] pb-3 flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full overflow-hidden shrink-0 shadow-sm bg-white">
+                    <img src="https://i.ibb.co.com/v0vVGFB/logo-nf-bulet.png" alt="Logo NF" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0284c7/ffffff?text=NF';">
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-bold text-[#0f4c81] uppercase tracking-widest">Buku Induk Uraian Jabatan • 2026</div>
+                    <h4 id="docJabatanTitle" class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">-</h4>
+                  </div>
+                </div>
+                <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0">AKTIF</span>
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-900 mb-1">1. Tujuan Jabatan</h5>
+                <p id="docTujuan" class="text-slate-600 leading-relaxed">-</p>
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-900 mb-1">2. Tanggung Jawab Utama</h5>
+                <ul id="docTugas" class="list-disc pl-5 space-y-1 text-slate-600"></ul>
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-900 mb-1">3. Spesifikasi Jabatan</h5>
+                <p id="docSpesifikasi" class="text-slate-600">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK ACTION MODAL -->
+  <div id="bulkModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-5 fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="bulkTitle" class="font-bold text-slate-800">Bulk Action</h3>
+        <button onclick="closeBulkModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <div id="bulkReviewFields" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Catatan</label>
+          <select id="bulkKat" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+            <option value="Sesuai">Sesuai</option>
+            <option value="Ada Tambahan Tugas">Ada Tambahan Tugas</option>
+            <option value="Tidak Sesuai Jabatan">Tidak Sesuai Jabatan</option>
+            <option value="Perlu Evaluasi Ulang">Perlu Evaluasi Ulang</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan</label>
+        <textarea id="bulkNote" rows="3" placeholder="Catatan umum untuk pegawai terpilih..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeBulkModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">Batal</button>
+        <button onclick="confirmBulkAction()" class="px-4 py-2 rounded-lg bg-[#0f4c81] hover:bg-[#0c3d68] text-white text-sm font-semibold">Proses Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPER ADMIN SPREADSHEET POP-UP MODAL -->
+  <div id="spreadsheetModal" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden fade-in">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-600 to-cyan-700 text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h3 class="font-bold text-sm sm:text-base truncate">Database Spreadsheet — Archive Job Description & Job Specification</h3>
+            <p class="text-[11px] text-emerald-100 truncate">Akses cepat Super Admin (Divisi SDM) untuk mengedit langsung data sumber di Google Sheets</p>
+          </div>
+        </div>
+        <button onclick="closeSpreadsheetModal()" class="p-1.5 rounded-lg hover:bg-white/20 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Link Tujuan Bar -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <div class="flex-1 min-w-0">
+          <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Link Tujuan Google Spreadsheet</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="sheetUrlInput" readonly value="https://docs.google.com/spreadsheets/d/17g4tPFqSMXQiiCpDkl40vc0PgU_I97L9N9B_r397SE4/edit?gid=329795042#gid=329795042" class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 font-mono focus:outline-none">
+            <button type="button" onclick="copySpreadsheetLink()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold shrink-0 transition">
+              Salin Link
+            </button>
+          </div>
+        </div>
+        <div class="flex items-end gap-2 shrink-0">
+          <a href="https://docs.google.com/spreadsheets/d/17g4tPFqSMXQiiCpDkl40vc0PgU_I97L9N9B_r397SE4/edit?gid=329795042#gid=329795042" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+            <span>Buka & Edit di Tab Baru</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sheet Embed Preview -->
+      <div class="p-4 flex-1 flex flex-col bg-slate-100 min-h-[58vh]">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+          <span>Pratinjau Spreadsheet langsung (gunakan tab di bawah file untuk pindah antar sheet: <code>db_pegawai</code>, <code>link_jobdesk</code>, <code>user</code>, <code>log_aktivitas</code>).</span>
+          <span class="text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full font-medium">Jika iframe dibatasi browser, klik tombol <strong>Buka & Edit di Tab Baru</strong></span>
+        </div>
+        <iframe id="spreadsheetIframe" class="w-full flex-1 rounded-xl border border-slate-300 bg-white min-h-[50vh]" src="" title="Google Spreadsheet Editor"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA & KONFIGURASI AWAL
+    // =========================================================================
+    const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/17g4tPFqSMXQiiCpDkl40vc0PgU_I97L9N9B_r397SE4/edit?gid=329795042#gid=329795042';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzL0CBcZ3MSUvClhxM2Jv30vh0qE5VbDgueg3CgL8vrU_eawEzT_16LhA-Yja0LF-Mv/exec';
+
+    async function callApi(action, data = {}) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        // Gunakan text/plain agar terhindar dari blokir CORS preflight oleh Apps Script
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...data })
+      });
+      return res.json();
+    }
+
+    function getInitialData() {
+      return {
+        jobdesk: [],
+        users: [],
+        pegawai: [],
+        logs: []
+      };
+    }
+
+    const docTemplates = {
+      'Junior Representative Officer': {
+        tujuan: 'Mendukung operasional pelayanan dan pengembangan kemitraan di tingkat area/cabang sesuai target wilayah yang telah ditetapkan.',
+        tugas: [
+          'Melaksanakan kegiatan sosialisasi dan pelayanan informasi program kepada mitra/pelanggan.',
+          'Mencatat dan melaporkan perkembangan aktivitas lapangan secara mingguan kepada atasan langsung.',
+          'Berkoordinasi dengan tim operasional area dalam memastikan kelancaran administrasi layanan.'
+        ],
+        spesifikasi: 'Pendidikan minimal S1 segala jurusan, komunikatif, mampu mengoperasikan Microsoft Office/Google Workspace, dan siap bekerja mobile di area penugasan.'
+      },
+      'Admin Keuangan Wilayah': {
+        tujuan: 'Mengelola administrasi transaksi keuangan wilayah secara akurat, tepat waktu, dan sesuai kebijakan akuntansi perusahaan.',
+        tugas: [
+          'Memverifikasi kelengkapan bukti kas masuk/keluar serta dokumen pendukung dari cabang/area.',
+          'Melakukan pencatatan jurnal harian dan rekonsiliasi saldo kas/bank wilayah.',
+          'Menyusun laporan keuangan bulanan dan mengirimkannya ke Departemen Akuntansi dan Pelaporan.'
+        ],
+        spesifikasi: 'Pendidikan minimal D3 Akuntansi/Keuangan, teliti, menguasai pengolahan data spreadsheet dan sistem pelaporan keuangan.'
+      }
+    };
+
+    // State global aplikasi
+    let db = getInitialData();
+    let currentUser = null;
+    let visiblePegawai = [];
+    let selectedPeg = null;
+    let currentBulkType = null;
+    let isSummaryMode = false;
+    let isDocFullscreen = false;
+    let chartWilayahObj = null;
+    let chartKategoriObj = null;
+    let pegPage = 1;
+    let jdPage = 1;
+    let usrPage = 1;
+    let logPage = 1;
+    let dashWilPage = 1;
+    let dashQueuePage = 1;
+    let dashLogPage = 1;
+    const dashWidgetPageSize = 3;
+    const defaultSmallPageSize = 5;
+    let alertTimer = null;
+
+    // =========================================================================
+    // HELPER UMUM
+    // =========================================================================
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function toPreviewUrl(url) {
+      if (!url) return '';
+      const str = String(url).trim();
+      const match = str.match(/\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/file/d/${match[1]}/preview`;
+      }
+      return str;
+    }
+
+    function nowTimestamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // =========================================================================
+    // POP-UP ALERT TENGAH LAYAR
+    // =========================================================================
+    function showToast(title, msg, type = 'info') {
+      const styles = {
+        success: {
+          wrap: 'bg-emerald-100 text-emerald-600',
+          btn: 'bg-emerald-600 hover:bg-emerald-700',
+          bar: 'bg-emerald-500',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />'
+        },
+        error: {
+          wrap: 'bg-rose-100 text-rose-600',
+          btn: 'bg-rose-600 hover:bg-rose-700',
+          bar: 'bg-rose-500',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />'
+        },
+        warning: {
+          wrap: 'bg-amber-100 text-amber-600',
+          btn: 'bg-amber-500 hover:bg-amber-600',
+          bar: 'bg-amber-500',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />'
+        },
+        info: {
+          wrap: 'bg-sky-100 text-[#0f4c81]',
+          btn: 'bg-gradient-to-r from-[#0f4c81] to-[#0284c7] hover:brightness-110',
+          bar: 'bg-sky-500',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />'
+        }
+      };
+      const st = styles[type] || styles.info;
+      document.getElementById('centerAlertIconWrap').className = `w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 shadow-sm ${st.wrap}`;
+      document.getElementById('centerAlertIcon').innerHTML = st.icon;
+      document.getElementById('centerAlertTitle').textContent = title;
+      document.getElementById('centerAlertMsg').textContent = msg;
+      document.getElementById('centerAlertBtn').className = `mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white transition active:scale-[0.98] ${st.btn}`;
+
+      const bar = document.getElementById('centerAlertBar');
+      bar.className = `h-full ${st.bar}`;
+      void bar.offsetWidth;
+      bar.classList.add('alert-progress');
+
+      document.getElementById('centerAlertOverlay').classList.remove('hidden');
+      if (alertTimer) clearTimeout(alertTimer);
+      alertTimer = setTimeout(() => closeCenterAlert(), 3200);
+    }
+
+    function closeCenterAlert() {
+      const overlay = document.getElementById('centerAlertOverlay');
+      if (overlay) overlay.classList.add('hidden');
+      if (alertTimer) { clearTimeout(alertTimer); alertTimer = null; }
+    }
+
+    // =========================================================================
+    // KONEKSI LOGIN KE DATABASE (doLogin)
+    // =========================================================================
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      doLogin(
+        document.getElementById('loginNopeg').value.trim(),
+        document.getElementById('loginPassword').value
+      );
+    });
+
+    function setLoginLoading(isLoading) {
+      const btn = document.getElementById('btnLoginSubmit');
+      if (!btn) return;
+      btn.disabled = isLoading;
+      btn.textContent = isLoading ? 'Memverifikasi...' : 'Masuk ke Aplikasi';
+    }
+
+    async function doLogin(nopeg, pass) {
+      const cleanNopeg = String(nopeg || '').trim();
+      const cleanPass = String(pass || '').trim();
+
+      if (!cleanNopeg || !cleanPass) {
+        showToast('Perhatian', 'NOPEG dan Password wajib diisi.', 'warning');
+        return;
+      }
+
+      setLoginLoading(true);
+      try {
+        const res = await callApi('loginUser', {
+          nopeg: cleanNopeg,
+          password: cleanPass
+        });
+        setLoginLoading(false);
+
+        if (!res || !res.ok) {
+          showToast('Gagal Login', (res && res.message) || 'NOPEG atau Password salah.', 'error');
+          return;
+        }
+
+        onLoginSuccess(res.user);
+      } catch (err) {
+        setLoginLoading(false);
+        showToast('Error Server', err.message || 'Terjadi kesalahan saat memverifikasi akun.', 'error');
+      }
+    }
+
+    async function onLoginSuccess(user, isRefresh = false) {
+      currentUser = user;
+
+      // Update identitas di navbar
+      document.getElementById('userNameLabel').textContent = `${user.nama} (${user.nopeg})`;
+      document.getElementById('userRoleLabel').textContent =
+        user.role + (user.scopeWilayah ? ` • ${user.scopeWilayah}` : '');
+
+      // Atur hak akses menu berdasarkan role
+      document.querySelectorAll('.sdm-only').forEach(el => {
+        el.classList.toggle('hidden', user.role !== 'SDM');
+      });
+      document.querySelectorAll('.mgr-or-sdm').forEach(el => {
+        el.classList.toggle('hidden', user.role === 'PEGAWAI');
+      });
+
+      // Tampilkan halaman aplikasi (sembunyikan login)
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+
+      try {
+        const res = await callApi('getDashboardData', { sessionUser: user });
+        if (!res || !res.ok) {
+          showToast('Gagal', (res && res.message) || 'Gagal memuat data.', 'error');
+          return;
+        }
+
+        db.pegawai = res.pegawai || [];
+        db.jobdesk = res.jobdesk || [];
+        db.users = res.users || [];
+        db.logs = res.logs || [];
+        refreshAll();
+
+        // Pop-up login HANYA muncul saat login pertama, bukan saat refresh/bulk action
+        if (!isRefresh) {
+          showToast('Login Berhasil', `Selamat datang, ${user.nama}`, 'success');
+        }
+      } catch (err) {
+        showToast('Error', err.message || 'Gagal terhubung ke server.', 'error');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      switchTab('tabDashboard', document.querySelector('[data-tab="tabDashboard"]'));
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB & FILTER DATA BERDASARKAN ROLE
+    // =========================================================================
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-pane').forEach(t => t.classList.add('hidden'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('#mainTabs .tab-btn').forEach(b => {
+        b.className = b.className
+          .replace(/bg-gradient-to-r from-\[#0f4c81\] to-\[#0284c7\] text-white shadow-sm font-semibold/g, '')
+          .trim();
+        b.classList.add('font-medium', 'text-slate-600', 'hover:bg-sky-50', 'hover:text-[#0f4c81]');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('font-medium', 'text-slate-600', 'hover:bg-sky-50', 'hover:text-[#0f4c81]');
+        btnEl.classList.add('font-semibold', 'bg-gradient-to-r', 'from-[#0f4c81]', 'to-[#0284c7]', 'text-white', 'shadow-sm');
+      }
+    }
+
+    function getScopedPegawai() {
+      if (!currentUser) return [];
+      const role = String(currentUser.role || '').toUpperCase();
+      if (role === 'SDM') return [...db.pegawai];
+      if (role === 'MANAJER_WILAYAH') {
+        const scope = String(currentUser.scopeWilayah || '').toLowerCase();
+        if (!scope) return [...db.pegawai];
+        const scopes = scope.split(',').map(s => s.trim()).filter(Boolean);
+        return db.pegawai.filter(p =>
+          scopes.some(s =>
+            String(p.wilayah || '').toLowerCase().includes(s) ||
+            String(p.lokasi || '').toLowerCase().includes(s)
+          )
+        );
+      }
+      return db.pegawai.filter(p => String(p.nopeg) === String(currentUser.nopeg));
+    }
+
+    function populateFilters() {
+      const scoped = getScopedPegawai();
+      const wilSet = [...new Set(scoped.map(p => p.wilayah).filter(Boolean))].sort();
+      const jabSet = [...new Set(scoped.map(p => p.jabatan).filter(Boolean))].sort();
+
+      const fillSelect = (id, items, defaultLabel) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = `<option value="">${defaultLabel}</option>` +
+          items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+        el.value = items.includes(prev) ? prev : '';
+      };
+
+      fillSelect('dashFilterWilayah', wilSet, 'Semua Wilayah / Dept');
+      fillSelect('dashFilterJabatan', jabSet, 'Semua Jabatan');
+      fillSelect('filterWilayah', wilSet, 'Semua Wilayah / Dept');
+      fillSelect('filterJabatan', jabSet, 'Semua Jabatan');
+    }
+
+    function refreshAll() {
+      visiblePegawai = getScopedPegawai();
+      populateFilters();
+      renderDashboard();
+      renderTable();
+      renderJobdesk();
+      renderUsers();
+      renderLogs();
+    }
+
+    // =========================================================================
+    // PAGINATION REUSABLE
+    // =========================================================================
+    function renderPagination(containerId, totalItems, currentPage, pageSize, fnName) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      const mkBtn = (label, page, disabled, active) => `
+        <button ${disabled ? 'disabled' : `onclick="${fnName}(${page})"`}
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border ${
+            active
+              ? 'bg-[#0f4c81] text-white border-[#0f4c81]'
+              : disabled
+                ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-sky-50 hover:text-[#0f4c81]'
+          }">${label}</button>`;
+
+      let html = mkBtn('‹', currentPage - 1, currentPage <= 1, false);
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+          html += mkBtn(i, i, false, i === currentPage);
+        }
+      }
+      html += mkBtn('›', currentPage + 1, currentPage >= totalPages, false);
+      el.innerHTML = html;
+    }
+
+    function goPegPage(p) { pegPage = p; renderTable(); }
+    function goJdPage(p) { jdPage = p; renderJobdesk(); }
+    function goUsrPage(p) { usrPage = p; renderUsers(); }
+    function goLogPage(p) { logPage = p; renderLogs(); }
+    function goDashWilPage(p) { dashWilPage = p; renderDashboard(); }
+    function goDashQueuePage(p) { dashQueuePage = p; renderDashboard(); }
+    function goDashLogPage(p) { dashLogPage = p; renderDashboard(); }
+
+    // =========================================================================
+    // DASHBOARD & CHARTS
+    // =========================================================================
+    function onDashFilterChange() {
+      dashWilPage = 1;
+      dashQueuePage = 1;
+      dashLogPage = 1;
+      renderDashboard();
+    }
+
+    function resetDashFilter() {
+      document.getElementById('dashFilterWilayah').value = '';
+      document.getElementById('dashFilterJabatan').value = '';
+      document.getElementById('dashFilterStatus').value = '';
+      onDashFilterChange();
+    }
+
+    function openPendingShortcut() {
+      switchTab('tabPegawai', document.querySelector('[data-tab="tabPegawai"]'));
+      document.getElementById('filterStatus').value = 'Menunggu Approval SDM';
+      pegPage = 1;
+      renderTable();
+    }
+
+    function renderDashboard() {
+      const fw = document.getElementById('dashFilterWilayah')?.value || '';
+      const fj = document.getElementById('dashFilterJabatan')?.value || '';
+      const fs = document.getElementById('dashFilterStatus')?.value || '';
+
+      const data = visiblePegawai.filter(p => {
+        if (fw && p.wilayah !== fw) return false;
+        if (fj && p.jabatan !== fj) return false;
+        if (fs && p.statusReview !== fs) return false;
+        return true;
+      });
+
+      const total = data.length;
+      const pending = data.filter(p => p.statusReview === 'Menunggu Approval SDM').length;
+      const approved = data.filter(p => p.statusReview === 'Disetujui').length;
+      const other = total - pending - approved;
+      const pct = n => total ? Math.round((n / total) * 100) : 0;
+
+      const uniqueWil = new Set(data.map(p => p.wilayah).filter(Boolean)).size;
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiWilayahCount').textContent = `${uniqueWil} wilayah`;
+      document.getElementById('kpiPending').textContent = pending;
+      document.getElementById('kpiPendingPct').textContent = `${pct(pending)}%`;
+      document.getElementById('kpiApproved').textContent = approved;
+      document.getElementById('kpiApprovedPct').textContent = `${pct(approved)}%`;
+      document.getElementById('kpiOther').textContent = other;
+      document.getElementById('kpiOtherPct').textContent = `${pct(other)}%`;
+
+      const overallPct = pct(approved);
+      document.getElementById('overallProgressText').textContent = `${overallPct}% (${approved}/${total} pegawai)`;
+      document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+
+      if (currentUser) {
+        document.getElementById('dashWelcomeTitle').textContent = `Halo, ${currentUser.nama}`;
+      }
+
+      // Wilayah Stats
+      const wilStats = {};
+      data.forEach(p => {
+        const key = p.wilayah || 'Lainnya';
+        if (!wilStats[key]) wilStats[key] = { done: 0, pending: 0, belum: 0, total: 0 };
+        wilStats[key].total++;
+        if (p.statusReview === 'Disetujui') wilStats[key].done++;
+        else if (p.statusReview === 'Menunggu Approval SDM') wilStats[key].pending++;
+        else wilStats[key].belum++;
+      });
+      const labels = Object.keys(wilStats);
+
+      if (chartWilayahObj) chartWilayahObj.destroy();
+      chartWilayahObj = new Chart(document.getElementById('chartWilayah'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Disetujui', data: labels.map(l => wilStats[l].done), backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'Menunggu SDM', data: labels.map(l => wilStats[l].pending), backgroundColor: '#f59e0b', borderRadius: 6 },
+            { label: 'Belum / Revisi', data: labels.map(l => wilStats[l].belum), backgroundColor: '#f43f5e', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      // Kategori Chart
+      const katStats = {};
+      data.forEach(p => {
+        const k = p.kategoriCatatan || 'Belum Ada Kategori';
+        katStats[k] = (katStats[k] || 0) + 1;
+      });
+      if (chartKategoriObj) chartKategoriObj.destroy();
+      chartKategoriObj = new Chart(document.getElementById('chartKategori'), {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(katStats),
+          datasets: [{
+            data: Object.values(katStats),
+            backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#f43f5e', '#94a3b8']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      // Widget 1: Kepatuhan per Wilayah (with pagination)
+      const wilTotalPages = Math.max(1, Math.ceil(labels.length / dashWidgetPageSize));
+      if (dashWilPage > wilTotalPages) dashWilPage = wilTotalPages;
+      const wStart = (dashWilPage - 1) * dashWidgetPageSize;
+      const wSlice = labels.slice(wStart, wStart + dashWidgetPageSize);
+      document.getElementById('dashWilayahBars').innerHTML = wSlice.length ? wSlice.map(l => {
+        const st = wilStats[l];
+        const pWil = st.total ? Math.round((st.done / st.total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-700 truncate pr-2">${esc(l)}</span>
+              <span class="text-slate-500 font-semibold shrink-0">${pWil}% (${st.done}/${st.total})</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#0284c7] to-emerald-500 rounded-full" style="width:${pWil}%"></div>
+            </div>
+          </div>`;
+      }).join('') : '<p class="text-xs text-slate-400">Tidak ada data wilayah.</p>';
+      document.getElementById('dashWilInfo').textContent = `${labels.length} wilayah`;
+      renderPagination('dashWilPagination', labels.length, dashWilPage, dashWidgetPageSize, 'goDashWilPage');
+
+      // Widget 2: Perlu Tindak Lanjut (with pagination)
+      const queue = data.filter(p => p.statusReview === 'Menunggu Approval SDM' || p.statusReview === 'Perlu Revisi');
+      const qTotalPages = Math.max(1, Math.ceil(queue.length / dashWidgetPageSize));
+      if (dashQueuePage > qTotalPages) dashQueuePage = qTotalPages;
+      const qStart = (dashQueuePage - 1) * dashWidgetPageSize;
+      const qSlice = queue.slice(qStart, qStart + dashWidgetPageSize);
+      document.getElementById('dashActionQueue').innerHTML = qSlice.length ? qSlice.map(p => `
+        <div class="p-2.5 rounded-xl bg-white border border-slate-100 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-slate-800 truncate">${esc(p.nama)}</div>
+            <div class="text-[10px] text-slate-500 truncate">${esc(p.jabatan)} • ${esc(p.statusReview)}</div>
+          </div>
+          <button onclick="openPreview('${esc(p.nopeg)}')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-[#0f4c81] text-[#0f4c81] hover:text-white text-[11px] font-semibold shrink-0 transition">Tinjau</button>
+        </div>`).join('') : '<p class="text-xs text-slate-400">Semua antrean sudah tertangani.</p>';
+      document.getElementById('dashQueueInfo').textContent = `${queue.length} antrean`;
+      renderPagination('dashQueuePagination', queue.length, dashQueuePage, dashWidgetPageSize, 'goDashQueuePage');
+
+      // Widget 3: Aktivitas Terbaru (with pagination)
+      const lTotalPages = Math.max(1, Math.ceil(db.logs.length / dashWidgetPageSize));
+      if (dashLogPage > lTotalPages) dashLogPage = lTotalPages;
+      const lStart = (dashLogPage - 1) * dashWidgetPageSize;
+      const lSlice = db.logs.slice(lStart, lStart + dashWidgetPageSize);
+      document.getElementById('dashRecentLogs').innerHTML = lSlice.length ? lSlice.map(l => `
+        <div class="p-2.5 rounded-xl bg-white border border-slate-100">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">${esc(l.aksi)}</span>
+            <span class="text-[10px] text-slate-400">${esc(l.timestamp)}</span>
+          </div>
+          <div class="text-[11px] text-slate-700 truncate">${esc(l.detail)}</div>
+        </div>`).join('') : '<p class="text-xs text-slate-400">Belum ada aktivitas.</p>';
+      document.getElementById('dashLogInfo').textContent = `${db.logs.length} aktivitas`;
+      renderPagination('dashLogPagination', db.logs.length, dashLogPage, dashWidgetPageSize, 'goDashLogPage');
+    }
+
+    // =========================================================================
+    // TABEL REVIEW PEGAWAI
+    // =========================================================================
+    function statusBadgeHtml(s) {
+      if (s === 'Disetujui') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">${esc(s)}</span>`;
+      if (s === 'Menunggu Approval SDM') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700">${esc(s)}</span>`;
+      if (s === 'Perlu Revisi') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">${esc(s)}</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${esc(s || 'Belum Direview')}</span>`;
+    }
+
+    function getFilteredPegawai() {
+      const q = (document.getElementById('filterSearch')?.value || '').toLowerCase();
+      const fw = document.getElementById('filterWilayah')?.value || '';
+      const fj = document.getElementById('filterJabatan')?.value || '';
+      const fs = document.getElementById('filterStatus')?.value || '';
+
+      return visiblePegawai.filter(p => {
+        if (fw && p.wilayah !== fw) return false;
+        if (fj && p.jabatan !== fj) return false;
+        if (fs && p.statusReview !== fs) return false;
+        if (q && !(p.nopeg + ' ' + p.nama + ' ' + p.jabatan + ' ' + p.lokasi).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function resetPegawaiFilter() {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterWilayah').value = '';
+      document.getElementById('filterJabatan').value = '';
+      document.getElementById('filterStatus').value = '';
+      pegPage = 1;
+      renderTable();
+    }
+
+    function renderTable() {
+      const filtered = getFilteredPegawai();
+      const pageSize = Number(document.getElementById('pegPageSize')?.value || 5);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (pegPage > totalPages) pegPage = totalPages;
+      const start = (pegPage - 1) * pageSize;
+      const slice = filtered.slice(start, start + pageSize);
+
+      document.getElementById('pegawaiTbody').innerHTML = slice.length ? slice.map(p => `
+        <tr class="hover:bg-sky-50/50 transition">
+          <td class="p-3"><input type="checkbox" class="row-check rounded border-slate-300" value="${esc(p.nopeg)}"></td>
+          <td class="p-3 font-semibold text-slate-800">${esc(p.nopeg)}</td>
+          <td class="p-3 font-medium text-slate-800">${esc(p.nama)}</td>
+          <td class="p-3 text-slate-600">${esc(p.jabatan)}</td>
+          <td class="p-3 text-xs">
+            <div class="font-medium text-slate-700">${esc(p.wilayah)}</div>
+            <div class="text-slate-400">${esc(p.lokasi)}</div>
+          </td>
+          <td class="p-3">${statusBadgeHtml(p.statusReview)}</td>
+          <td class="p-3 text-xs text-slate-600">${esc(p.kategoriCatatan || '-')}</td>
+          <td class="p-3 text-right">
+            <button onclick="openPreview('${esc(p.nopeg)}')" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-[#0f4c81] text-[#0f4c81] hover:text-white border border-sky-200 text-xs font-semibold transition">
+              Preview
+            </button>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="8" class="p-6 text-center text-slate-400 text-xs">Data pegawai tidak ditemukan.</td></tr>`;
+
+      document.getElementById('tableInfo').textContent =
+        `Menampilkan ${slice.length ? start + 1 : 0}–${start + slice.length} dari ${filtered.length} pegawai`;
+      renderPagination('pegPagination', filtered.length, pegPage, pageSize, 'goPegPage');
+      const checkAllEl = document.getElementById('checkAll');
+      if (checkAllEl) checkAllEl.checked = false;
+    }
+
+    function toggleCheckAll(el) {
+      document.querySelectorAll('.row-check').forEach(c => { c.checked = el.checked; });
+    }
+
+    function getCheckedNopegs() {
+      return [...document.querySelectorAll('.row-check:checked')].map(c => c.value);
+    }
+
+    // =========================================================================
+    // PREVIEW DOKUMEN & AKSI REVIEW / APPROVAL
+    // =========================================================================
+    function openPreview(nopeg) {
+      selectedPeg = visiblePegawai.find(p => p.nopeg === nopeg);
+      if (!selectedPeg) return;
+
+      const jd = db.jobdesk.find(j => j.jabatan.toLowerCase() === selectedPeg.jabatan.toLowerCase());
+      const driveLink = selectedPeg.linkUraian || (jd ? jd.link : '');
+      const previewUrl = selectedPeg.previewUrl || toPreviewUrl(driveLink);
+
+      document.getElementById('pmTitle').textContent = `Preview Jobdesk: ${selectedPeg.jabatan}`;
+      document.getElementById('pmNopeg').textContent = selectedPeg.nopeg;
+      document.getElementById('pmNama').textContent = selectedPeg.nama;
+      document.getElementById('pmJabatan').textContent = selectedPeg.jabatan;
+      document.getElementById('pmDivisi').textContent = `Tk. ${selectedPeg.tingkat} / ${selectedPeg.divisi}`;
+      document.getElementById('pmWilayah').textContent = `${selectedPeg.wilayah} (${selectedPeg.lokasi})`;
+      document.getElementById('pmStatusBadge').innerHTML = statusBadgeHtml(selectedPeg.statusReview);
+      document.getElementById('pmVersiBadge').textContent = `Versi ${selectedPeg.versiJobdesk || (jd ? jd.versi : '1')}`;
+      document.getElementById('pmKategori').value = selectedPeg.kategoriCatatan || 'Sesuai';
+      document.getElementById('pmCatatanAtasan').value = selectedPeg.catatanAtasan || '';
+      document.getElementById('pmCatatanSdm').value = selectedPeg.catatanSdm || '';
+
+      const isSdm = String(currentUser?.role || '').toUpperCase() === 'SDM';
+      const isPegawai = String(currentUser?.role || '').toUpperCase() === 'PEGAWAI';
+      document.getElementById('formReviewBox').classList.toggle('hidden', isPegawai);
+      document.getElementById('formSdmBox').classList.toggle('hidden', !isSdm);
+
+      let audit = [];
+      if (selectedPeg.reviewedBy) audit.push(`Direview: ${esc(selectedPeg.reviewedBy)} (${esc(selectedPeg.reviewedAt)})`);
+      if (selectedPeg.approvedBy) audit.push(`Keputusan SDM: ${esc(selectedPeg.approvedBy)} (${esc(selectedPeg.approvedAt)})`);
+      document.getElementById('pmAuditInfo').innerHTML = audit.join('<br>');
+
+      // Reset ke tampilan split-screen dokumen utuh
+      isSummaryMode = false;
+      isDocFullscreen = false;
+      document.getElementById('pmLeftPanel').classList.remove('hidden');
+      document.getElementById('pmRightPanel').classList.remove('lg:col-span-12');
+      document.getElementById('pmRightPanel').classList.add('lg:col-span-8');
+      document.getElementById('btnToggleFullscreenDoc').classList.remove('hidden');
+      document.getElementById('btnToggleFullscreenDoc').textContent = 'Perbesar Dokumen';
+      document.getElementById('pmIframeWrap').classList.remove('hidden');
+      document.getElementById('pmSummaryWrap').classList.add('hidden');
+      document.getElementById('btnTogglePreviewMode').textContent = 'Lihat Ringkasan';
+
+      document.getElementById('pmIframe').src = previewUrl;
+      const openLink = document.getElementById('pmOpenDriveLink');
+      openLink.href = driveLink || '#';
+      openLink.classList.toggle('hidden', !driveLink);
+
+      const tpl = docTemplates[selectedPeg.jabatan] || docTemplates['Junior Representative Officer'];
+      document.getElementById('docJabatanTitle').textContent = selectedPeg.jabatan;
+      document.getElementById('docTujuan').textContent = tpl.tujuan;
+      document.getElementById('docTugas').innerHTML = tpl.tugas.map(t => `<li>${esc(t)}</li>`).join('');
+      document.getElementById('docSpesifikasi').textContent = tpl.spesifikasi;
+
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+
+    function openJobdeskPreview(jabatan) {
+      const jd = db.jobdesk.find(j => j.jabatan === jabatan);
+      if (!jd) return;
+
+      selectedPeg = null;
+      document.getElementById('pmTitle').textContent = `Preview Master Jobdesk: ${jd.jabatan}`;
+      document.getElementById('pmVersiBadge').textContent = `Versi ${jd.versi || '1'}`;
+
+      const driveLink = jd.link || '';
+      const previewUrl = jd.previewUrl || toPreviewUrl(driveLink);
+      document.getElementById('pmIframe').src = previewUrl;
+      const openLink = document.getElementById('pmOpenDriveLink');
+      openLink.href = driveLink || '#';
+      openLink.classList.toggle('hidden', !driveLink);
+
+      isSummaryMode = false;
+      isDocFullscreen = true;
+      document.getElementById('pmIframeWrap').classList.remove('hidden');
+      document.getElementById('pmSummaryWrap').classList.add('hidden');
+      document.getElementById('btnTogglePreviewMode').textContent = 'Lihat Ringkasan';
+      document.getElementById('pmLeftPanel').classList.add('hidden');
+      document.getElementById('pmRightPanel').classList.remove('lg:col-span-8');
+      document.getElementById('pmRightPanel').classList.add('lg:col-span-12');
+      document.getElementById('btnToggleFullscreenDoc').classList.add('hidden');
+
+      const tpl = docTemplates[jd.jabatan] || docTemplates['Junior Representative Officer'];
+      document.getElementById('docJabatanTitle').textContent = jd.jabatan;
+      document.getElementById('docTujuan').textContent = tpl.tujuan;
+      document.getElementById('docTugas').innerHTML = tpl.tugas.map(t => `<li>${esc(t)}</li>`).join('');
+      document.getElementById('docSpesifikasi').textContent = tpl.spesifikasi;
+
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+
+    function closePreview() {
+      document.getElementById('pmIframe').src = '';
+      document.getElementById('previewModal').classList.add('hidden');
+    }
+
+    function togglePreviewMode() {
+      isSummaryMode = !isSummaryMode;
+      document.getElementById('pmIframeWrap').classList.toggle('hidden', isSummaryMode);
+      document.getElementById('pmSummaryWrap').classList.toggle('hidden', !isSummaryMode);
+      document.getElementById('btnTogglePreviewMode').textContent = isSummaryMode ? 'Lihat Dokumen Utuh' : 'Lihat Ringkasan';
+    }
+
+    function toggleFullscreenDoc() {
+      isDocFullscreen = !isDocFullscreen;
+      document.getElementById('pmLeftPanel').classList.toggle('hidden', isDocFullscreen);
+      document.getElementById('pmRightPanel').classList.toggle('lg:col-span-8', !isDocFullscreen);
+      document.getElementById('pmRightPanel').classList.toggle('lg:col-span-12', isDocFullscreen);
+      document.getElementById('btnToggleFullscreenDoc').textContent = isDocFullscreen ? 'Tampilkan Panel Form' : 'Perbesar Dokumen';
+    }
+
+    async function submitSingleReview() {
+      const payload = {
+        nopegs: [selectedPeg.nopeg],
+        kategori: document.getElementById('pmKategori').value,
+        catatan: document.getElementById('pmCatatanAtasan').value.trim(),
+        versiJobdesk: selectedPeg.masterVersi || selectedPeg.versiJobdesk || '1'
+      };
+
+      try {
+        const res = await callApi('saveManagerReview', {
+          sessionUser: currentUser,
+          payload: payload
+        });
+        if (res.ok) {
+          closePreview();
+          showToast('Tersimpan', 'Catatan review berhasil diajukan ke Divisi SDM.', 'success');
+          onLoginSuccess(currentUser, true);
+        } else {
+          showToast('Gagal', res.message, 'error');
+        }
+      } catch (err) {
+        showToast('Error', err.message, 'error');
+      }
+    }
+
+    async function submitSdmDecision(decision) {
+      const catatanSdm = document.getElementById('pmCatatanSdm').value.trim();
+      if (decision === 'REVISI' && !catatanSdm) {
+        showToast('Perhatian', 'Mohon isi Catatan Divisi SDM saat meminta revisi.', 'warning');
+        return;
+      }
+
+      try {
+        const res = await callApi('saveSdmDecision', {
+          sessionUser: currentUser,
+          payload: {
+            nopegs: [selectedPeg.nopeg],
+            decision: decision,
+            catatanSdm: catatanSdm
+          }
+        });
+        if (res.ok) {
+          closePreview();
+          showToast('Berhasil', `Status diperbarui menjadi: ${res.decision}`, 'success');
+          onLoginSuccess(currentUser, true);
+        } else {
+          showToast('Gagal', res.message, 'error');
+        }
+      } catch (err) {
+        showToast('Error', err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // BULK ACTION MODAL
+    // =========================================================================
+    function openBulkModal(type) {
+      const nopegs = getCheckedNopegs();
+      if (!nopegs.length) {
+        showToast('Pilih Pegawai', 'Centang minimal 1 pegawai pada tabel terlebih dahulu.', 'info');
+        return;
+      }
+      currentBulkType = type;
+      document.getElementById('bulkTitle').textContent =
+        type === 'REVIEW' ? `Bulk Review (${nopegs.length} Pegawai)` : `Bulk Approve SDM (${nopegs.length} Pegawai)`;
+      document.getElementById('bulkReviewFields').classList.toggle('hidden', type !== 'REVIEW');
+      document.getElementById('bulkNote').value = '';
+      document.getElementById('bulkModal').classList.remove('hidden');
+    }
+
+    function closeBulkModal() {
+      document.getElementById('bulkModal').classList.add('hidden');
+    }
+
+    async function confirmBulkAction() {
+      const nopegs = getCheckedNopegs();
+      if (!nopegs.length) {
+        showToast('Perhatian', 'Pilih minimal 1 pegawai terlebih dahulu.', 'warning');
+        return;
+      }
+
+      const note = document.getElementById('bulkNote').value.trim();
+      const kat = document.getElementById('bulkKat').value;
+      const isReview = currentBulkType === 'REVIEW';
+
+      try {
+        const res = isReview
+          ? await callApi('saveManagerReview', {
+              sessionUser: currentUser,
+              payload: { nopegs, kategori: kat, catatan: note }
+            })
+          : await callApi('saveSdmDecision', {
+              sessionUser: currentUser,
+              payload: { nopegs, decision: 'APPROVE', catatanSdm: note }
+            });
+
+        closeBulkModal();
+        if (res && res.ok) {
+          const judul = isReview ? 'Bulk Review Berhasil' : 'Bulk Approve Berhasil';
+          const pesan = isReview
+            ? `${res.updated} pegawai berhasil diajukan ke Divisi SDM.`
+            : `${res.updated} pegawai berhasil disetujui.`;
+          showToast(judul, pesan, 'success');
+          onLoginSuccess(currentUser, true);
+        } else {
+          showToast('Gagal', (res && res.message) || 'Bulk action gagal.', 'error');
+        }
+      } catch (err) {
+        closeBulkModal();
+        showToast('Error', err.message || 'Terjadi kesalahan server.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // SPREADSHEET POP-UP & EXPORT CSV
+    // =========================================================================
+    function openSpreadsheetModal() {
+      document.getElementById('spreadsheetIframe').src = SPREADSHEET_URL;
+      document.getElementById('spreadsheetModal').classList.remove('hidden');
+    }
+
+    function closeSpreadsheetModal() {
+      document.getElementById('spreadsheetIframe').src = '';
+      document.getElementById('spreadsheetModal').classList.add('hidden');
+    }
+
+    function copySpreadsheetLink() {
+      const input = document.getElementById('sheetUrlInput');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Link Disalin', 'URL Google Spreadsheet berhasil disalin ke clipboard.', 'success');
+      } catch (e) {
+        showToast('Info', 'Silakan salin URL secara manual dari kotak link.', 'info');
+      }
+    }
+
+    function exportCsv() {
+      const filtered = getFilteredPegawai();
+      const headers = ['NOPEG','NAMA PEGAWAI','JABATAN','TGKT JABATAN','DIVISI','WILAYAH/DEPT','LOKASI KERJA','STATUS_REVIEW','KATEGORI_CATATAN','CATATAN_ATASAN','REVIEWED_BY','REVIEWED_AT','CATATAN_SDM','APPROVED_BY','APPROVED_AT','VERSI_JOBDESK'];
+      const rows = filtered.map(p => [
+        p.nopeg, p.nama, p.jabatan, p.tingkat, p.divisi, p.wilayah, p.lokasi,
+        p.statusReview, p.kategoriCatatan, p.catatanAtasan, p.reviewedBy, p.reviewedAt,
+        p.catatanSdm, p.approvedBy, p.approvedAt, p.versiJobdesk
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Laporan_Jobdesk_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    // =========================================================================
+    // TAB MASTER JOBDESK, KELOLA USER, & LOG AKTIVITAS
+    // =========================================================================
+    function resetJobdeskFilter() {
+      document.getElementById('jdFilterSearch').value = '';
+      jdPage = 1;
+      renderJobdesk();
+    }
+
+    function renderJobdesk() {
+      const q = (document.getElementById('jdFilterSearch')?.value || '').toLowerCase();
+      const filtered = db.jobdesk.filter(j =>
+        !q || (j.jabatan + ' ' + j.note + ' ' + j.status).toLowerCase().includes(q)
+      );
+      const totalPages = Math.max(1, Math.ceil(filtered.length / defaultSmallPageSize));
+      if (jdPage > totalPages) jdPage = totalPages;
+      const start = (jdPage - 1) * defaultSmallPageSize;
+      const slice = filtered.slice(start, start + defaultSmallPageSize);
+
+      document.getElementById('jobdeskTbody').innerHTML = slice.length ? slice.map(j => `
+        <tr class="hover:bg-sky-50/50 transition">
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">${esc(j.status)}</span></td>
+          <td class="p-3 font-semibold text-slate-800">${esc(j.jabatan)}</td>
+          <td class="p-3">${esc(j.versi)}</td>
+          <td class="p-3 text-xs text-slate-500">${esc(j.note)}</td>
+          <td class="p-3 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="openJobdeskPreview('${esc(j.jabatan).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-[#0f4c81] text-[#0f4c81] hover:text-white border border-sky-200 text-xs font-semibold transition">
+                Preview
+              </button>
+              <a href="${esc(j.link)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Buka Drive
+              </a>
+            </div>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs">Data tidak ditemukan.</td></tr>`;
+
+      document.getElementById('jdInfo').textContent = `Menampilkan ${slice.length ? start + 1 : 0}–${start + slice.length} dari ${filtered.length} jobdesk`;
+      renderPagination('jdPagination', filtered.length, jdPage, defaultSmallPageSize, 'goJdPage');
+    }
+
+    function resetUserFilter() {
+      document.getElementById('usrFilterSearch').value = '';
+      document.getElementById('usrFilterRole').value = '';
+      usrPage = 1;
+      renderUsers();
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById('usrFilterSearch')?.value || '').toLowerCase();
+      const fr = document.getElementById('usrFilterRole')?.value || '';
+      const filtered = db.users.filter(u => {
+        if (fr && u.role !== fr) return false;
+        if (q && !(u.nopeg + ' ' + u.nama + ' ' + u.scopeWilayah).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const totalPages = Math.max(1, Math.ceil(filtered.length / defaultSmallPageSize));
+      if (usrPage > totalPages) usrPage = totalPages;
+      const start = (usrPage - 1) * defaultSmallPageSize;
+      const slice = filtered.slice(start, start + defaultSmallPageSize);
+
+      document.getElementById('usersTbody').innerHTML = slice.length ? slice.map(u => `
+        <tr class="hover:bg-sky-50/50 transition">
+          <td class="p-3 font-semibold">${esc(u.nopeg)}</td>
+          <td class="p-3">${esc(u.nama)}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-[#0f4c81]">${esc(u.role)}</span></td>
+          <td class="p-3 text-xs text-slate-500">${esc(u.scopeWilayah || '-')}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">${esc(u.statusAkun)}</span></td>
+        </tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs">User tidak ditemukan.</td></tr>`;
+
+      document.getElementById('usrInfo').textContent = `Menampilkan ${slice.length ? start + 1 : 0}–${start + slice.length} dari ${filtered.length} user`;
+      renderPagination('usrPagination', filtered.length, usrPage, defaultSmallPageSize, 'goUsrPage');
+    }
+
+    function resetLogFilter() {
+      document.getElementById('logFilterSearch').value = '';
+      document.getElementById('logFilterAksi').value = '';
+      logPage = 1;
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const q = (document.getElementById('logFilterSearch')?.value || '').toLowerCase();
+      const fa = document.getElementById('logFilterAksi')?.value || '';
+      const filtered = db.logs.filter(l => {
+        if (fa && l.aksi !== fa) return false;
+        if (q && !(l.user + ' ' + l.target + ' ' + l.detail).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const totalPages = Math.max(1, Math.ceil(filtered.length / defaultSmallPageSize));
+      if (logPage > totalPages) logPage = totalPages;
+      const start = (logPage - 1) * defaultSmallPageSize;
+      const slice = filtered.slice(start, start + defaultSmallPageSize);
+
+      document.getElementById('logsTbody').innerHTML = slice.length ? slice.map(l => `
+        <tr class="hover:bg-sky-50/50 transition">
+          <td class="p-3 whitespace-nowrap text-slate-500">${esc(l.timestamp)}</td>
+          <td class="p-3 font-medium text-slate-800">${esc(l.user)}</td>
+          <td class="p-3">${esc(l.role)}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100 font-mono text-[10px]">${esc(l.aksi)}</span></td>
+          <td class="p-3 font-mono">${esc(l.target)}</td>
+          <td class="p-3 text-slate-600">${esc(l.detail)}</td>
+        </tr>`).join('') : `<tr><td colspan="6" class="p-6 text-center text-slate-400 text-xs">Log tidak ditemukan.</td></tr>`;
+
+      document.getElementById('logInfo').textContent = `Menampilkan ${slice.length ? start + 1 : 0}–${start + slice.length} dari ${filtered.length} aktivitas`;
+      renderPagination('logPagination', filtered.length, logPage, defaultSmallPageSize, 'goLogPage');
+    }
+  </script>
+</body>
+</html>
