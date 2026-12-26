@@ -1044,14 +1044,27 @@
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('#mainTabs .tab-btn').forEach(b => {
-        b.className = b.className
-          .replace(/bg-gradient-to-r from-\[#0f4c81\] to-\[#0284c7\] text-white shadow-sm font-semibold/g, '')
-          .trim();
+        b.classList.remove(
+          'font-semibold',
+          'bg-gradient-to-r',
+          'from-[#0f4c81]',
+          'to-[#0284c7]',
+          'text-white',
+          'shadow-sm'
+        );
         b.classList.add('font-medium', 'text-slate-600', 'hover:bg-sky-50', 'hover:text-[#0f4c81]');
       });
+
       if (btnEl) {
         btnEl.classList.remove('font-medium', 'text-slate-600', 'hover:bg-sky-50', 'hover:text-[#0f4c81]');
-        btnEl.classList.add('font-semibold', 'bg-gradient-to-r', 'from-[#0f4c81]', 'to-[#0284c7]', 'text-white', 'shadow-sm');
+        btnEl.classList.add(
+          'font-semibold',
+          'bg-gradient-to-r',
+          'from-[#0f4c81]',
+          'to-[#0284c7]',
+          'text-white',
+          'shadow-sm'
+        );
       }
     }
 
